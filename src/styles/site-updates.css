@@ -29,7 +29,7 @@ html[lang=fa] .aptus-home .cover-copy .cover-hero h1 {
     color-mix(in srgb, var(--ag-overlay) calc(var(--ag-dim, .35) * 65%), transparent);
 }
 .home-showcase .ag-panel__label { bottom: 22px; }
-.home-showcase .ag-panel__text { font-size: clamp(.95rem, 1.5vw, 1.35rem); }
+.home-showcase .ag-panel__text { font-size: clamp(.9rem, 1.35vw, 1.22rem); }
 .catalog-home .explore-dock .part-selector { margin: 0; }
 .catalog-home .explore-dock { padding-bottom: clamp(25px, 4vw, 55px); }
 
@@ -60,8 +60,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .update-card img { display: block; width: 100%; aspect-ratio: 2.25; object-fit: cover; background: #f3f2f0; }
 .update-copy { padding: 16px 20px; }
 .update-copy .update-category { font-size: .72rem; color: #8d480f; margin: 0 0 5px; }
-.aptus-site .update-copy h3 { margin: 0 0 5px; font-size: clamp(.98rem, 1.6vw, 1.25rem); font-weight: 700; line-height: 1.75; }
-.update-excerpt { font-size: .84rem; line-height: 1.85; margin: 0; color: #555; }
+.aptus-site .update-copy h3 { margin: 0 0 5px; font-size: clamp(.93rem, 1.45vw, 1.15rem); font-weight: 700; line-height: 1.75; }
+.update-excerpt { font-size: .8rem; line-height: 1.85; margin: 0; color: #555; }
 .update-more { display: block; margin-top: 10px; font-size: .78rem; color: #8d480f; }
 @media (hover: hover) {
   .update-excerpt { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
@@ -158,7 +158,7 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
 .aptus-site .update-heading { align-items: center; }
 @media(max-width: 520px) { .home-showcase .ag-panel__label { bottom: 14px; } }
 
-/* Editorial emphasis for the important-news block only. The catalog's
+/* Editorial emphasis for news and events. The catalog's
    section-inner padding shorthand otherwise resets the vertical spacing. */
 .aptus-site .catalog-home .home-updates {
   padding-block: clamp(40px, 5vw, 72px) 80px;
@@ -178,7 +178,7 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
   row-gap: 12px;
 }
 .aptus-site .update-section--featured .update-heading h2 {
-  font-size: clamp(1.65rem, 3.1vw, 2.65rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
   font-weight: 700;
   line-height: 1.55;
   color: #333;
@@ -187,7 +187,7 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
 .update-section--featured .update-heading h2::after {
   content: "";
   display: block;
-  width: 52px;
+  width: 100px;
   height: 3px;
   border-radius: 999px;
   background: #f58220;
@@ -204,4 +204,25 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
   .aptus-site .catalog-home .home-updates { padding-block: 36px 58px; }
   .home-updates .update-section--featured { padding: 26px 14px 20px; border-radius: 22px; }
   .update-section--featured .update-heading { margin-bottom: 24px; }
+}
+
+/* Homepage typography refinement, deliberately excluding the hero and navigation header. */
+.aptus-site .aptus-home .catalog-home #system .section-head h2 {
+  font-size: clamp(1.8rem, 2.9vw, 3rem);
+}
+.aptus-site .aptus-home .catalog-home #system .system-copy > p:not(.lead) { font-size: .94rem; }
+.aptus-site .aptus-home .catalog-home #explore .explore-title h2 {
+  font-size: clamp(1.38rem, 2vw, 1.9rem);
+}
+.aptus-home .catalog-home #explore .explore-bar p { font-size: .84rem; }
+.aptus-home .catalog-home #explore .dock-text { font-size: .88rem; }
+.aptus-site .aptus-footer .aptus-footer-tagline {
+  font-size: clamp(1.08rem, 1.8vw, 1.65rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.aptus-site .aptus-footer-tagline::before { content: none; }
+@media (max-width: 580px) {
+  .aptus-site .aptus-home .catalog-home #system .section-head h2 { font-size: 1.95rem; }
+  .aptus-site .aptus-home .catalog-home #system .system-copy > p:not(.lead) { font-size: .9rem; }
 }

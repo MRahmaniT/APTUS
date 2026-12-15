@@ -1,3 +1,4 @@
+import { assertCenteredClose, assertCompactHomeTypography } from "./ui-geometry-qa.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { webkit } from "playwright";
@@ -24,6 +25,15 @@ try {
     assert.ok(result.scrollWidth <= result.width + 4, name + " no horizontal page overflow");
     const english = page.locator(width > 1000 ? ".cover-en--side" : ".cover-en--inflow");
     assert.ok(await english.isVisible(), name + " English branding retained");
+    await page.locator(".update-section--featured").first().waitFor();
+    await assertCompactHomeTypography(page, "WebKit " + name);
+    await page.locator(".part-selector button").first().click();
+    const dialog = page.locator("dialog.part-dialog[open]");
+    await dialog.waitFor();
+    await assertCenteredClose(dialog.locator(".dialog-close"), "WebKit " + name + " part modal");
+    await dialog.screenshot({ path: "qa-artifacts/" + name + "-close-webkit.png" });
+    await dialog.locator(".dialog-close").click();
+    await dialog.waitFor({ state: "detached" });
     await page.locator("#cover").screenshot({ path: "qa-artifacts/" + name + "-hero-webkit.png" });
     console.log("PASS WebKit", name, result.size + "px");
     await context.close();

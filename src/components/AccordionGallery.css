@@ -89,8 +89,8 @@
 
 .ag-panel__label {
   position: absolute;
-  left: 20px;
-  bottom: 20px;
+  left: 24px;
+  bottom: 22px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -99,7 +99,8 @@
   will-change: transform;
   width: max-content;
   max-width: 300px;
-  margin-left: 0.5rem;
+  margin: 0;
+  transform-origin: left bottom;
 }
 
 .ag-panel__bar {
@@ -146,4 +147,11 @@
   .ag-panel__media {
     will-change: auto;
   }
+}
+
+.ag-panel--active .ag-panel__label,
+.accordion-gallery--vertical .ag-panel__label { max-width: calc(100% - 48px); }
+.ag-panel__text { min-width: 0; }
+@media (max-width: 520px) {
+  .accordion-gallery .ag-panel__label { max-width: calc(100% - 48px); bottom: 14px; }
 }

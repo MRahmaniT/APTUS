@@ -48,14 +48,23 @@ async function checkHome(page, name, width) {
   assert.equal(await news.locator(".update-card").count(), width >= 650 ? 2 : 1);
   const eventSection = page.getByRole("region", { name: "رویدادها", exact: true });
   assert.equal(await news.evaluate(el => el.classList.contains("update-section--featured")), true);
-  assert.equal(await eventSection.evaluate(el => el.classList.contains("update-section--featured")), false);
+  assert.equal(await eventSection.evaluate(el => el.classList.contains("update-section--featured")), true);
   assert.ok(await news.evaluate(el => parseFloat(getComputedStyle(el.parentElement).paddingTop)) >= 36, name + " news section separation");
   assert.ok(await news.evaluate(el => {
     const heading = el.querySelector("h2");
     return heading.getBoundingClientRect().top - el.getBoundingClientRect().top >= 26;
   }), name + " news title top inset");
   const headingSize = section => section.locator("h2").evaluate(el => parseFloat(getComputedStyle(el).fontSize));
-  assert.ok(await headingSize(news) > await headingSize(eventSection), name + " featured news heading hierarchy");
+  assert.equal(await headingSize(news), await headingSize(eventSection), name + " matching editorial heading sizes");
+  for (const section of [news, eventSection]) {
+    assert.equal(await section.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(245, 130, 32)");
+    assert.equal(await section.locator("h2").evaluate(el => getComputedStyle(el, "::after").width), "100px");
+    assert.ok(await section.evaluate(el => el.querySelector("h2").getBoundingClientRect().top - el.getBoundingClientRect().top >= 26));
+  }
+  assert.equal(await page.locator(".aptus-footer-tagline").evaluate(el => getComputedStyle(el, "::before").content), "none");
+  assert.equal(await page.locator(".system-catalog-link span").textContent(), "←");
+  assert.ok(!(await page.locator(".footer-map").textContent()).includes("↗")); 
+  await eventSection.screenshot({ path: "qa-artifacts/" + name + "-featured-events.png" });
   assert.equal(await news.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(245, 130, 32)");
   await news.screenshot({ path: "qa-artifacts/" + name + "-featured-news.png" });
   const secondPage = news.getByRole("button", { name: "صفحه 2" });

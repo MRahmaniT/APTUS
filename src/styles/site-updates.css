@@ -19,7 +19,7 @@
 .mobile-projects-link { display: block; margin-block: 4px; font-weight: 700; }
 
 html[lang=fa] .aptus-home .cover-copy .cover-hero h1 {
-  font-size: clamp(1.72rem, 2.8vw, 3.24rem);
+  font-size: clamp(1.5rem, 2.45vw, 2.85rem);
 }
 
 .aptus-home .home-showcase { padding-block: clamp(28px, 5vw, 75px); }

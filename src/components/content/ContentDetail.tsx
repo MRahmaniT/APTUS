@@ -42,7 +42,7 @@ function Media({ media, className = "" }: { media: ContentMedia; className?: str
 
 function Meta({ item }: { item: ContentItem }) {
   const published = item.publishedAt
-    ? new Intl.DateTimeFormat(item.locale === "fa" ? "fa-IR" : item.locale === "tr" ? "tr-TR" : "en-US", { year: "numeric", month: "long", day: "numeric" }).format(new Date(item.publishedAt))
+    ? new Intl.DateTimeFormat(item.locale === "fa" ? "fa-IR-u-nu-latn" : item.locale === "tr" ? "tr-TR" : "en-US", { year: "numeric", month: "long", day: "numeric" }).format(new Date(item.publishedAt))
     : null;
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs uppercase tracking-[0.14em] text-[#777]">

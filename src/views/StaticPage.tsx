@@ -1,3 +1,4 @@
+import { latinDigits } from "../config/latinDigits";
 import React, { useEffect, useState } from "react";
 import { useAppContext } from "../controllers/AppContext";
 import { EditablePage } from "../data/pageSeed";
@@ -30,15 +31,15 @@ export default function StaticPage({ pagePath }: { pagePath: string }) {
     <article className="aptus-static-page section-inner max-w-6xl mx-auto py-12 md:py-20">
       <header className="aptus-page-heading max-w-3xl mb-10">
         <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#999] mb-4">APTUS</p>
-        <h1 className="text-5xl md:text-6xl font-semibold leading-[1.04] text-[#111]">{page.title}</h1>
-        <p className="mt-6 text-xl text-[#666] font-light leading-relaxed">{page.abstract}</p>
+        <h1 className="text-5xl md:text-6xl font-semibold leading-[1.04] text-[#111]">{latinDigits(page.title)}</h1>
+        <p className="mt-6 text-xl text-[#666] font-light leading-relaxed">{latinDigits(page.abstract)}</p>
       </header>
 
-      {page.heroImage && <img src={page.heroImage} alt={page.title} className="w-full aspect-[16/7] object-cover rounded-2xl mb-12" />}
+      {page.heroImage && <img src={page.heroImage} alt={latinDigits(page.title)} className="w-full aspect-[16/7] object-cover rounded-2xl mb-12" />}
 
       <div className="aptus-static-copy max-w-3xl space-y-6 text-[17px] leading-8 text-[#3f3f3b]">
         {page.body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p key={paragraph}>{latinDigits(paragraph)}</p>
         ))}
       </div>
     </article>

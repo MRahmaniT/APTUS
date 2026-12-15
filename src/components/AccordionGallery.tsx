@@ -246,6 +246,7 @@ const AccordionGallery = ({
               label,
               {
                 rotation: 0,
+                left: "24px",
                 y: 0,
                 x: 0,
                 transformOrigin: "left bottom",
@@ -273,6 +274,7 @@ const AccordionGallery = ({
               label,
               {
                 rotation: 0,
+                left: "24px",
                 y: 0,
                 x: 0,
                 transformOrigin: "left bottom",
@@ -297,8 +299,9 @@ const AccordionGallery = ({
               label,
               {
                 rotation: -90,
-                y: -20,
-                x: 10,
+                left: "50%",
+                y: 0,
+                x: 13,
                 transformOrigin: "left bottom",
                 duration: dur,
                 ease,

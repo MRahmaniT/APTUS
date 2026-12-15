@@ -1,3 +1,4 @@
+import { latinDigits } from "../config/latinDigits";
 import React, { useEffect, useState } from "react";
 import HomeUpdates from "../components/HomeUpdates";
 import HomeShowcase, { AdminApplications } from "../components/HomeShowcase";
@@ -19,9 +20,9 @@ export default function Home() {
   <section id="cover" className="cover-section" aria-labelledby="cover-title">
    <div className="cover-copy">
     <div className="cover-title-wrap"><div className="cover-hero">
-     {cmsData.title ? <h1 id="cover-title">{cmsData.title}</h1> : <h1 id="cover-title" dangerouslySetInnerHTML={{__html:ui.cover.title}}/>}
+     {cmsData.title ? <h1 id="cover-title">{latinDigits(cmsData.title)}</h1> : <h1 id="cover-title" dangerouslySetInnerHTML={{__html:ui.cover.title}}/>}
      {locale==="fa"&&<EnglishBrand className="cover-en--inflow"/>}
-     {cmsData.subtitle&&<p className="cover-hero-sub">{cmsData.subtitle}</p>}
+     {cmsData.subtitle&&<p className="cover-hero-sub">{latinDigits(cmsData.subtitle)}</p>}
     </div></div>
    </div>
    {locale==="fa"&&<EnglishBrand className="cover-en--side"/>}

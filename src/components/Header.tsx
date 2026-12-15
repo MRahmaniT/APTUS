@@ -24,7 +24,7 @@ function Dropdown({ menu, open, onHover, onLeave, onToggle, onDismiss, onSelect 
       if (e.key === "Escape" && open) { e.stopPropagation(); onDismiss(); trigger.current?.focus(); }
     }}
   >
-    <button ref={trigger} type="button" aria-expanded={open} aria-controls={id} onClick={onToggle}>{menu.label}<span aria-hidden="true">⌄</span></button>
+    <button ref={trigger} type="button" aria-expanded={open} aria-controls={id} onClick={onToggle}>{menu.label}<svg className="header-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
     <div id={id} className="header-dropdown" hidden={!open}>
       {menu.items.map(item => <NavLink key={item.to} to={item.to} onClick={onSelect}>{item.label}</NavLink>)}
     </div>

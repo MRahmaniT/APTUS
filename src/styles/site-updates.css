@@ -152,7 +152,8 @@ html[dir=ltr] .type-arrow.is-previous { transform: none; }
 
 /* Restore natural Persian heading spacing and appropriate weight. */
 html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wrap: break-word; }
-.aptus-site .catalog-home .section-head h2, .aptus-site .type-family h2 { font-weight: 700; line-height: 1.55; }
+.aptus-site .catalog-home .section-head h2 { font-weight: 700; line-height: 1.35; }
+.aptus-site .type-family h2 { font-weight: 700; line-height: 1.55; }
 .aptus-site .aptus-page-heading h1, .aptus-site .aptus-detail-heading h1 { line-height: 1.55; }
 .aptus-site .update-heading { align-items: center; }
 @media(max-width: 520px) { .home-showcase .ag-panel__label { bottom: 14px; } }

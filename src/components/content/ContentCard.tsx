@@ -15,7 +15,7 @@ export default function ContentCard({ item }: { item: ContentItem }) {
   const { locale } = useAppContext();
   const ui = contentUi(locale);
   const date = item.publishedAt
-    ? new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : locale === "tr" ? "tr-TR" : "en-US", { year: "numeric", month: "short", day: "numeric" }).format(new Date(item.publishedAt))
+    ? new Intl.DateTimeFormat(locale === "fa" ? "fa-IR-u-nu-latn" : locale === "tr" ? "tr-TR" : "en-US", { year: "numeric", month: "short", day: "numeric" }).format(new Date(item.publishedAt))
     : null;
 
   return (

@@ -1,3 +1,4 @@
+import { assertCenteredClose, assertCompactHomeTypography } from "./ui-geometry-qa.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
@@ -38,6 +39,7 @@ async function checkHome(page, name, width) {
     await control.click();
     const dialog = page.locator("dialog.part-dialog[open]");
     await dialog.waitFor();
+    await assertCenteredClose(dialog.locator(".dialog-close"), name + " part modal");
     assert.ok((await dialog.innerText()).length > 60);
     assert.equal(await dialog.locator(".dock-text").count() <= 2, true);
     if (await control.getAttribute("data-part") === "column") await dialog.screenshot({ path: "qa-artifacts/" + name + "-part-dialog.png" });
@@ -45,6 +47,8 @@ async function checkHome(page, name, width) {
     await dialog.waitFor({ state: "detached" });
   }
   const news = page.getByRole("region", { name: "مهم‌ترین اخبار" });
+  await news.waitFor();
+  await assertCompactHomeTypography(page, name);
   assert.equal(await news.locator(".update-card").count(), width >= 650 ? 2 : 1);
   const eventSection = page.getByRole("region", { name: "رویدادها", exact: true });
   assert.equal(await news.evaluate(el => el.classList.contains("update-section--featured")), true);
@@ -76,6 +80,7 @@ async function checkHome(page, name, width) {
   assert.equal(await page.locator(".slideshow-controls").count(), 0);
   await page.getByRole("region", { name: "رویدادها", exact: true }).locator(".update-card button").first().click();
   await page.locator(".event-dialog[open]").waitFor();
+  await assertCenteredClose(page.locator(".event-dialog .dialog-close"), name + " event modal");
   await page.keyboard.press("Escape");
   await page.locator(".event-dialog").waitFor({ state: "detached" });
 
@@ -119,6 +124,7 @@ async function checkHome(page, name, width) {
     await page.waitForURL("**/types");
   } else {
     await page.locator(".aptus-menu-toggle").click();
+    await assertCenteredClose(page.locator(".aptus-menu-toggle"), name + " mobile menu");
     const menu = page.locator(".aptus-mobile-menu");
     assert.equal(await menu.locator("a[href='/types']").count(), 1);
     assert.equal(await menu.getByRole("button", { name: "EN", exact: true }).count(), 0);
@@ -151,6 +157,7 @@ try {
         await page.locator(".types-table .type-cell").first().click();
         await page.locator(".type-matrix-dialog[open]").waitFor();
         const modal = page.locator(".type-matrix-dialog[open]");
+        await assertCenteredClose(modal.locator(".dialog-close"), name + " matrix modal");
         assert.ok((await modal.locator("h2").innerText()).includes("5M × 3H"));
         assert.deepEqual(await modal.locator(".frame-diagram text").allTextContents(), ["12 m", "7.2 m"]);
         assert.equal(await modal.locator(".frame-diagram [marker-start]").count(), 2);

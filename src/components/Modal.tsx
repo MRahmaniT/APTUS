@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 
-export default function Modal({ title, onClose, children, className = "" }: {
-  title: string; onClose: () => void; children: ReactNode; className?: string;
+export default function Modal({ title, onClose, children, headerActions, className = "" }: {
+  title: ReactNode; onClose: () => void; children: ReactNode; headerActions?: ReactNode; className?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -19,7 +19,8 @@ export default function Modal({ title, onClose, children, className = "" }: {
     <div className="dialog-surface">
       <header className="dialog-heading">
         <h2 id={id}>{title}</h2>
-        <button type="button" aria-label="بستن پنجره" onClick={onClose}>×</button>
+        {headerActions}
+        <button className="dialog-close" type="button" aria-label="بستن پنجره" onClick={onClose}>×</button>
       </header>
       {children}
     </div>

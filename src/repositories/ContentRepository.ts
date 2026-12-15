@@ -1,3 +1,4 @@
+import { latinDigits } from "../config/latinDigits";
 import { apiRequest, isServerDatabaseEnabled, ServerAuth } from "../config/apiClient";
 import { CONTENT_SEED } from "../data/contentSeed";
 import { LOCALIZED_CONTENT_SEED } from "../data/localizedContentSeed";
@@ -5,6 +6,17 @@ import { ContentDraft, ContentItem, ContentType } from "../models";
 
 const LOCAL_CONTENT_KEY = "aptus.cms.content.v3";
 const BASE_CONTENT = [...CONTENT_SEED, ...LOCALIZED_CONTENT_SEED];
+
+function publicNumbers(item: ContentItem): ContentItem {
+  return { ...item, title: latinDigits(item.title), abstract: latinDigits(item.abstract), body: latinDigits(item.body),
+    category: item.category === undefined ? undefined : latinDigits(item.category),
+    highlights: (item.highlights || []).map(latinDigits),
+    specs: Object.fromEntries(Object.entries(item.specs || {}).map(([key, value]) => [latinDigits(key), latinDigits(value)])),
+    cta: { ...item.cta, label: item.cta?.label === undefined ? undefined : latinDigits(item.cta.label) },
+    seo: { ...item.seo, title: item.seo?.title === undefined ? undefined : latinDigits(item.seo.title), description: item.seo?.description === undefined ? undefined : latinDigits(item.seo.description) },
+    media: (item.media || []).map(media => ({ ...media, caption: media.caption === undefined ? undefined : latinDigits(media.caption), alt: media.alt === undefined ? undefined : latinDigits(media.alt) })),
+  };
+}
 
 function cloneBaseContent() {
   return BASE_CONTENT.map((item) => ({ ...item, media: [...item.media] }));
@@ -65,35 +77,37 @@ async function readAsDataUrl(file: File): Promise<string> {
 
 export const ContentRepository = {
   async list(type: ContentType, locale: string, includeDrafts = false): Promise<ContentItem[]> {
+    const display = (items: ContentItem[]) => includeDrafts ? items : items.map(publicNumbers);
     if (type === "project") {
       if (!isServerDatabaseEnabled) return [];
-      return apiRequest<ContentItem[]>(`/content?type=project&locale=${encodeURIComponent(locale)}&includeDrafts=${includeDrafts}`);
+      return display(await apiRequest<ContentItem[]>(`/content?type=project&locale=${encodeURIComponent(locale)}&includeDrafts=${includeDrafts}`));
     }
-    if (!isServerDatabaseEnabled) return type === "article" ? [] : listLocal(type, locale, includeDrafts);
+    if (!isServerDatabaseEnabled) return type === "article" ? [] : display(listLocal(type, locale, includeDrafts));
 
     try {
       const rows = await apiRequest<ContentItem[]>(
         `/content?type=${encodeURIComponent(type)}&locale=${encodeURIComponent(locale)}&includeDrafts=${includeDrafts ? "true" : "false"}`,
       );
-      return type === "article" ? rows : sortContent(mergeBySlug(rows, listLocal(type, locale, includeDrafts)));
+      return display(type === "article" ? rows : sortContent(mergeBySlug(rows, listLocal(type, locale, includeDrafts))));
     } catch (error) {
       if (includeDrafts || type === "article") throw error;
       console.warn("APTUS API unavailable; showing bundled content.", error);
-      return listLocal(type, locale, includeDrafts);
+      return display(listLocal(type, locale, includeDrafts));
     }
   },
 
   async getBySlug(type: ContentType, slug: string, locale: string, includeDrafts = false): Promise<ContentItem | null> {
     const restricted = type === "project" || type === "article";
-    if (!isServerDatabaseEnabled) return restricted ? null : getLocalBySlug(type, slug, locale, includeDrafts);
+    const display = (item: ContentItem | null) => item && !includeDrafts ? publicNumbers(item) : item;
+    if (!isServerDatabaseEnabled) return restricted ? null : display(getLocalBySlug(type, slug, locale, includeDrafts));
 
     try {
-      return await apiRequest<ContentItem>(
+      return display(await apiRequest<ContentItem>(
         `/content/${encodeURIComponent(type)}/${encodeURIComponent(slug)}?locale=${encodeURIComponent(locale)}&includeDrafts=${includeDrafts ? "true" : "false"}`,
-      );
+      ));
     } catch (error: any) {
-      if (error?.status === 404) return restricted ? null : getLocalBySlug(type, slug, locale, includeDrafts);
-      if (!includeDrafts && !restricted) return getLocalBySlug(type, slug, locale, includeDrafts);
+      if (error?.status === 404) return restricted ? null : display(getLocalBySlug(type, slug, locale, includeDrafts));
+      if (!includeDrafts && !restricted) return display(getLocalBySlug(type, slug, locale, includeDrafts));
       throw error;
     }
   },

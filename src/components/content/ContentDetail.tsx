@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { ContentItem, ContentMedia } from "../../models";
 import { useAppContext } from "../../controllers/AppContext";
 import { catalogTechnicalPdf, catalogDetails } from "../../data/catalogDetails";
@@ -279,7 +279,7 @@ export default function ContentDetail({ item }: { item: ContentItem }) {
       )}
       {item.seo?.description && (
         <a href={item.cta?.url || backHref(item.type)} className="sr-only">
-          {item.seo.description} <ExternalLink />
+          {item.seo.description} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
         </a>
       )}
     </article>

@@ -127,6 +127,12 @@ jobs:
       - name: Verify public site interactions in browser
         run: node scripts/november-browser.mjs
 
+      - name: Install WebKit browser for Safari-engine QA
+        run: npx playwright install --with-deps webkit
+
+      - name: Verify Persian hero in WebKit
+        run: node scripts/hero-webkit-qa.mjs
+
       - name: Start strict-mode development server
         if: ${{ !cancelled() && steps.install-browser.outcome == 'success' }}
         id: start-development

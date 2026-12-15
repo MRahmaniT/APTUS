@@ -36,7 +36,7 @@ export default function Layout() {
               <h4>تماس با ما</h4>
               <address><p>{details.address}</p><a dir="ltr" href={"tel:" + catalogPhone.replace(/[^+0-9]/g, "")}>{catalogPhone}</a></address>
               <a className="footer-map" href={mapUrl} target="_blank" rel="noopener noreferrer">
-                <img src={catalogAsset("map.png")} alt="نقشه موقعیت آپتوس ایران" loading="lazy"/><span>مشاهده نقشه و مسیریابی ↗</span>
+                <img src={catalogAsset("map.png")} alt="نقشه موقعیت آپتوس ایران" loading="lazy"/><span>مشاهده نقشه و مسیریابی ←</span>
               </a>
             </div>
           </div>

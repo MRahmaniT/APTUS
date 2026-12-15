@@ -77,7 +77,7 @@ export function TypeDetail() {
           <tbody>{heights.map(h => <tr key={h.module}>
             <th scope="row"><bdi className="latin-token">{h.module}H</bdi><small>{dimensions.format(h.meters)} متر</small></th>
             {spans.map(s => <td key={s.module}><button type="button" className="type-cell" onClick={() => setSelected({h, s})}>
-              <RoofIcon/><strong dir="ltr">{typeCode(s.module, h.module)}</strong><span aria-hidden="true">↖</span>
+              <RoofIcon/><strong dir="ltr">{typeCode(s.module, h.module)}</strong><span aria-hidden="true">←</span>
             </button></td>)}
           </tr>)}</tbody>
         </table>

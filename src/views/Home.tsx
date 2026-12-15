@@ -36,7 +36,7 @@ export default function Home() {
     <div className="section-head"><div><span className="eyebrow"/><h2>{ui.system.title}</h2></div></div>
     <div className="system-grid">
      <div className="system-picture"><figure className="system-photo"><img src={catalogAsset("render.png")} alt={ui.system.imageAlt} loading="lazy"/></figure><figure className="system-cad"><img src={catalogAsset("system-3d-view.png")} alt={ui.system.imageAlt} loading="lazy"/></figure></div>
-     <div className="system-copy"><p>{ui.system.p1}</p><p>{ui.system.p2}</p><a className="system-catalog-link" href="/catalog-assets/aptus-catalog.pdf" download>دانلود کاتالوگ <span aria-hidden="true">↓</span></a></div>
+     <div className="system-copy"><p>{ui.system.p1}</p><p>{ui.system.p2}</p><a className="system-catalog-link" href="/catalog-assets/aptus-catalog.pdf" download>دانلود کاتالوگ <span aria-hidden="true">←</span></a></div>
     </div>
    </div>
   </section>

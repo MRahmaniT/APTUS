@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ContentItem } from "../../models";
 import { useAppContext } from "../../controllers/AppContext";
 import { contentUi } from "../../config/contentUi";
@@ -52,7 +52,7 @@ export default function ContentCard({ item }: { item: ContentItem }) {
             </p>
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider border border-white/35 px-4 py-2 rounded-full">
               {ui.viewDetails}
-              <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+              <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
             </span>
           </div>
         </div>

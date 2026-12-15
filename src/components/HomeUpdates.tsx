@@ -86,7 +86,7 @@ export default function HomeUpdates() {
   );
   return <div className="home-updates section-inner">
     <UpdateGrid featured title="مهم‌ترین اخبار" items={news.slice(0, 8)} listing="/news/latest"/>
-    <UpdateGrid title="رویدادها" items={items.filter(isEvent).slice(0, 8)} listing="/news/events" onSelect={setEvent}/>
+    <UpdateGrid featured title="رویدادها" items={items.filter(isEvent).slice(0, 8)} listing="/news/events" onSelect={setEvent}/>
     {event && <Modal title={event.title} onClose={() => setEvent(null)} className="event-dialog">
       <p>{event.abstract}</p>
       {event.body.split(/\n\s*\n/).filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}

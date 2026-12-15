@@ -1,6 +1,6 @@
 /* Original catalog cascade, scoped to the requested homepage sections. Reference 75c6454. */
-@font-face{font-family:"Noto Arabic";src:url("/catalog-assets/fonts/IRANSans-web.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Arabic";src:url("/catalog-assets/fonts/IRANSans-web.woff") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Arabic";src:url("/catalog-assets/fonts/IRANSans-web.woff") format("woff");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-002F,U+003A-10FFFF}
+@font-face{font-family:"Noto Arabic";src:url("/catalog-assets/fonts/IRANSans-web.woff") format("truetype");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-002F,U+003A-10FFFF}
 .catalog-home{--ink:#333333;--ink-2:#58595b;--orange:#f58220;--cream:#ffffff;--mist:#ffffff;--line:#e6e6e6;--text:#58595b;--muted:#666666;--white:#ffffff;--max:1380px;scroll-behavior:smooth}
 .catalog-home *{box-sizing:border-box}
 .catalog-home{scroll-padding-top:80px}

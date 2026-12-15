@@ -9,8 +9,8 @@ import Modal from "./Modal";
 const isEvent = (item: ContentItem) => /رویداد|نمایشگاه|event|exhibition/i.test(item.category || "");
 const fallback = catalogAsset("render.png");
 
-function UpdateGrid({ title, items, listing, onSelect }: {
-  title: string; items: ContentItem[]; listing: string; onSelect?: (item: ContentItem) => void;
+function UpdateGrid({ title, items, listing, onSelect, featured = false }: {
+  title: string; items: ContentItem[]; listing: string; onSelect?: (item: ContentItem) => void; featured?: boolean;
 }) {
   const [page, setPage] = useState(0);
   const [columns, setColumns] = useState(() => matchMedia("(min-width: 650px)").matches ? 2 : 1);
@@ -24,7 +24,7 @@ function UpdateGrid({ title, items, listing, onSelect }: {
 
   const count = Math.ceil(items.length / columns);
   const current = Math.min(page, Math.max(0, count - 1));
-  return <section className="update-section" aria-label={title}>
+  return <section className={featured ? "update-section update-section--featured" : "update-section"} aria-label={title}>
     <div className="update-heading"><h2>{title}</h2><Link to={listing}>مشاهده همه ←</Link></div>
     {items.length === 0 ? <p className="update-empty">هنوز مطلبی منتشر نشده است.</p> :
       <div className="update-grid" aria-live="polite">
@@ -85,7 +85,7 @@ export default function HomeUpdates() {
     (b.publishedAt || "").localeCompare(a.publishedAt || ""),
   );
   return <div className="home-updates section-inner">
-    <UpdateGrid title="مهم‌ترین اخبار" items={news.slice(0, 8)} listing="/news/latest"/>
+    <UpdateGrid featured title="مهم‌ترین اخبار" items={news.slice(0, 8)} listing="/news/latest"/>
     <UpdateGrid title="رویدادها" items={items.filter(isEvent).slice(0, 8)} listing="/news/events" onSelect={setEvent}/>
     {event && <Modal title={event.title} onClose={() => setEvent(null)} className="event-dialog">
       <p>{event.abstract}</p>

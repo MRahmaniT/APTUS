@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 
 export default function Modal({ title, onClose, children, headerActions, className = "" }: {
@@ -20,7 +21,7 @@ export default function Modal({ title, onClose, children, headerActions, classNa
       <header className="dialog-heading">
         <h2 id={id}>{title}</h2>
         {headerActions}
-        <button className="dialog-close" type="button" aria-label="بستن پنجره" onClick={onClose}>×</button>
+        <button className="dialog-close" type="button" aria-label="بستن پنجره" onClick={onClose}><X className="aptus-close-icon" aria-hidden="true" focusable="false" strokeWidth={2}/></button>
       </header>
       {children}
     </div>

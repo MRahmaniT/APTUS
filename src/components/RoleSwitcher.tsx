@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useAppContext } from "../controllers/AppContext";
-import { Shield, Users } from "lucide-react";
+import { Shield, Users, X } from "lucide-react";
 import { ApiService } from "../services/api";
 
 export default function RoleSwitcher() {
@@ -55,7 +55,7 @@ export default function RoleSwitcher() {
                 <Users className="w-4 h-4 text-purple-600" />
                 User Management
               </h3>
-              <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-black" aria-label="Close user management">&times;</button>
+              <button onClick={() => setIsOpen(false)} className="manager-close text-gray-400 hover:text-black" aria-label="Close user management"><X className="aptus-close-icon" aria-hidden="true" focusable="false"/></button>
             </div>
 
             <div className="p-4 overflow-y-auto flex-1">

@@ -660,7 +660,7 @@ html[dir=ltr] .catalog-home .visual-topline,html[dir=ltr] .catalog-home .visual-
 .catalog-home .cover-section::before,.catalog-home .cover-section::after{content:none}
 .catalog-home .cover-copy h1,.catalog-home .cover-company{text-shadow:0 2px 8px #0009,0 1px 2px #000}
 .catalog-home .cover-copy{padding-bottom:145px}
-.catalog-home .cover-title-wrap{transform:translateY(-185px)}
+.catalog-home .cover-title-wrap{transform:translateY(-195px)}
 @media(min-width:1001px){.catalog-home .cover-copy h1{white-space:nowrap}
 }
 @media(min-width:1600px){.catalog-home .cover-copy{padding-top:152px}

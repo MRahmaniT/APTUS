@@ -3,6 +3,8 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+!.env.server.example
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
@@ -13,6 +15,10 @@ logs/
 .tmp-*
 .dev/
 data/uploads/
+backups/
+qa-artifacts/
+qa-reference/
+release/
 
 # Platform-managed agentplat state, not project source. In the
 # client-initiated single-repo workspace layout (make's `Path: "."` spec) the

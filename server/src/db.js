@@ -1,6 +1,9 @@
 import pg from "pg";
 
 const { Pool } = pg;
+if (process.env.NODE_ENV === "production" && !process.env.DATABASE_URL && (!process.env.PGPASSWORD || ["aptus","replace-with-a-long-random-password"].includes(process.env.PGPASSWORD))) {
+  throw new Error("Set a non-default database password before starting production.");
+}
 const useSsl = process.env.DATABASE_SSL === "true";
 
 const poolConfig = process.env.DATABASE_URL

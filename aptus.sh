@@ -39,16 +39,20 @@ ensure_env() {
 
   [[ -f "$ENV_EXAMPLE" ]] || fail "$ENV_EXAMPLE is missing. Pull the latest repository version first."
 
-  local password
+  local password otp_secret
   password="$(generate_password)"
+  otp_secret="$(generate_password)"
 
   cat > "$ENV_FILE" <<EOF
 # Generated automatically by aptus.sh. Keep this file private and never commit it.
 POSTGRES_PASSWORD=$password
+OTP_SECRET=$otp_secret
+PUBLIC_ORIGIN=
+TRUST_PROXY=1
 APTUS_PORT=3000
 ADMINER_PORT=8080
 DATABASE_POOL_SIZE=10
-SESSION_TTL_DAYS=30
+SESSION_TTL_DAYS=7
 MAX_UPLOAD_MB=100
 EOF
 
@@ -68,10 +72,7 @@ wait_for_app() {
   local port
   port="$(read_env_value APTUS_PORT 3000)"
 
-  if ! command -v curl >/dev/null 2>&1; then
-    warn "curl is not installed; skipping the HTTP health check."
-    return
-  fi
+  command -v curl >/dev/null 2>&1 || fail "curl is required for the deployment health check."
 
   info "Checking application health..."
   local attempt
@@ -86,6 +87,7 @@ wait_for_app() {
   warn "Containers started, but the API health check did not become ready. Showing container status:"
   "${COMPOSE[@]}" ps
   warn "Run 'bash aptus.sh logs' to inspect the application logs."
+  return 1
 }
 
 start_stack() {

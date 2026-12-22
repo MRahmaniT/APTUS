@@ -1,5 +1,5 @@
 import { latinDigits } from "../config/latinDigits";
-import { apiRequest, isServerDatabaseEnabled, ServerAuth } from "../config/apiClient";
+import { apiRequest, isServerDatabaseEnabled } from "../config/apiClient";
 import { CONTENT_SEED } from "../data/contentSeed";
 import { LOCALIZED_CONTENT_SEED } from "../data/localizedContentSeed";
 import { ContentDraft, ContentItem, ContentType } from "../models";
@@ -130,7 +130,6 @@ export const ContentRepository = {
       return value;
     }
 
-    if (!ServerAuth.getAccessToken()) throw new Error("Sign in as an editor before saving content.");
     const isDatabaseItem = Boolean(item.id && !item.id.startsWith("seed-") && !item.id.startsWith("local-"));
     return apiRequest<ContentItem>(isDatabaseItem ? `/content/${encodeURIComponent(item.id!)}` : "/content", {
       method: isDatabaseItem ? "PUT" : "POST",
@@ -147,13 +146,11 @@ export const ContentRepository = {
     if (id.startsWith("seed-") || id.startsWith("local-")) {
       throw new Error("Bundled seed content cannot be deleted until it has been saved to the server database.");
     }
-    if (!ServerAuth.getAccessToken()) throw new Error("Sign in as an editor before deleting content.");
     await apiRequest(`/content/${encodeURIComponent(id)}`, { method: "DELETE" });
   },
 
   async uploadMedia(file: File): Promise<string> {
     if (!isServerDatabaseEnabled) return readAsDataUrl(file);
-    if (!ServerAuth.getAccessToken()) throw new Error("Sign in as an editor before uploading media.");
     const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
     const result = await apiRequest<{ url: string }>("/media", {
       method: "POST",

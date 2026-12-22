@@ -295,7 +295,7 @@ start_all() {
   printf '  Frontend log:   .dev/frontend.log\n'
   printf '  Live logs:      bash dev.sh logs\n'
   printf '\n'
-  info "On a fresh database, the first website account you sign up with becomes the Manager account."
+  info "All new accounts are members. Grant manager access explicitly using the documented server command."
   info "Press Ctrl+C to stop frontend and backend. PostgreSQL stays running for the next start."
   info "To stop everything: bash dev.sh stop"
 
@@ -406,6 +406,7 @@ Usage:
   bash dev.sh db-logs         Follow PostgreSQL logs
   bash dev.sh reset-db        Delete the local development database
   bash dev.sh reset-db --yes  Reset the database without confirmation
+  bash dev.sh deploy          Build/start the production Docker stack (not the Vite dev server)
   bash dev.sh help            Show this help
 
 Development URLs:
@@ -416,12 +417,16 @@ Development URLs:
 Notes:
   - .env.dev is generated automatically and ignored by git.
   - PostgreSQL runs in Docker; the API and Vite frontend run directly on your machine.
-  - The first account created in a fresh database becomes the Manager.
+  - Public signups are members. Provision a verified manager manually.
   - aptus.sh remains the production/all-in-Docker launcher for servers.
 EOF
 }
 
 case "${1:-start}" in
+  deploy)
+    shift
+    exec bash "$ROOT_DIR/aptus.sh" "$@"
+    ;;
   start|dev)
     start_all
     ;;

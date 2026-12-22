@@ -9,33 +9,20 @@ export interface ServerUser {
 }
 
 export interface ServerSession {
-  access_token: string;
   expires_at: number;
   user?: ServerUser;
 }
 
 const apiBase = (import.meta.env.VITE_API_BASE || "/api").replace(/\/$/, "");
 const dataMode = import.meta.env.VITE_DATA_MODE || "server";
-const SESSION_KEY = "aptus.server.session";
+const SESSION_SIGNAL = "aptus.session.signal";
+// Remove the previous browser-accessible bearer token on upgrade.
+try { localStorage.removeItem("aptus.server.session"); } catch { /* storage disabled */ }
 
 export const isServerDatabaseEnabled = dataMode !== "local";
 
-function readStoredSession(): ServerSession | null {
-  try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeSession(session: ServerSession | null) {
-  if (!session?.access_token) {
-    localStorage.removeItem(SESSION_KEY);
-    return null;
-  }
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-  return session;
+function notifySessionChange() {
+  try { localStorage.setItem(SESSION_SIGNAL, String(Date.now()) + "-" + Math.random()); } catch { /* same-tab session remains valid */ }
 }
 
 async function parseResponse(response: Response) {
@@ -56,14 +43,14 @@ async function parseResponse(response: Response) {
   return data;
 }
 
-export async function apiRequest<T = unknown>(path: string, init: RequestInit = {}, token?: string): Promise<T> {
+export async function apiRequest<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
   if (!isServerDatabaseEnabled) throw new Error("Server database mode is disabled.");
   const headers = new Headers(init.headers);
-  const accessToken = token || readStoredSession()?.access_token;
-  if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
+  headers.set("X-APTUS-SESSION", "cookie");
 
   const response = await fetch(`${apiBase}${path.startsWith("/") ? path : `/${path}`}`, {
     ...init,
+    credentials: "same-origin",
     headers,
   });
   return parseResponse(response) as Promise<T>;
@@ -72,31 +59,17 @@ export async function apiRequest<T = unknown>(path: string, init: RequestInit = 
 export const ServerAuth = {
   onSessionChange(listener: () => void) {
     const handler = (event: StorageEvent) => {
-      if (event.key === SESSION_KEY || event.key === null) listener();
+      if (event.key === SESSION_SIGNAL || event.key === null) listener();
     };
     window.addEventListener("storage", handler);
     return () => window.removeEventListener("storage", handler);
   },
 
-  getAccessToken() {
-    return readStoredSession()?.access_token;
-  },
-
-  async restoreSession(): Promise<{ session: ServerSession; user: ServerUser } | null> {
+  async restoreSession(): Promise<{ user: ServerUser } | null> {
     if (!isServerDatabaseEnabled) return null;
-    const session = readStoredSession();
-    if (!session?.access_token) return null;
-    if (session.expires_at && session.expires_at <= Math.floor(Date.now() / 1000)) {
-      writeSession(null);
-      return null;
-    }
     try {
-      const result = await apiRequest<{ user: ServerUser }>("/auth/me", {}, session.access_token);
-      if (readStoredSession()?.access_token !== session.access_token) return null;
-      const next = { ...session, user: result.user };
-      return { session: next, user: result.user };
+      return await apiRequest<{ user: ServerUser }>("/auth/me");
     } catch {
-      if (readStoredSession()?.access_token === session.access_token) writeSession(null);
       return null;
     }
   },
@@ -110,7 +83,7 @@ export const ServerAuth = {
   },
   async verifyCode(challengeId:string,code:string,name:string) {
     const payload=await apiRequest<{session:ServerSession;user:ServerUser}>("/auth/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({challengeId,code,name})});
-    writeSession({...payload.session,user:payload.user});
+    notifySessionChange();
     return payload;
   },
 
@@ -120,7 +93,7 @@ export const ServerAuth = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
-    writeSession({ ...payload.session, user: payload.user });
+    notifySessionChange();
     return payload;
   },
 
@@ -130,7 +103,7 @@ export const ServerAuth = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, password }),
     });
-    writeSession({ ...payload.session, user: payload.user });
+    notifySessionChange();
     return payload;
   },
 
@@ -143,8 +116,7 @@ export const ServerAuth = {
   },
 
   async signOut() {
-    const token = readStoredSession()?.access_token;
-    writeSession(null);
-    if (token && isServerDatabaseEnabled) await apiRequest("/auth/logout", { method: "POST" }, token);
+    if (isServerDatabaseEnabled) await apiRequest("/auth/logout", { method: "POST" });
+    notifySessionChange();
   },
 };

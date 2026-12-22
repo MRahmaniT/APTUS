@@ -1,6 +1,9 @@
 import { createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { query, withTransaction } from "./db.js";
 
+if (process.env.NODE_ENV === "production" && (process.env.OTP_EMAIL_WEBHOOK_URL || process.env.OTP_SMS_WEBHOOK_URL) && (process.env.OTP_SECRET || "").length < 32) {
+  throw new Error("Configured OTP delivery requires a stable OTP_SECRET of at least 32 characters.");
+}
 const secret = process.env.OTP_SECRET || randomBytes(32).toString("hex");
 const ttl = 300;
 export function otpChannels() {
@@ -58,7 +61,15 @@ export async function verifyOtp(id,value,name) {
     const actual=Buffer.from(digest(id,row.channel,row.target,code),"hex"),expected=Buffer.from(row.code_hash,"hex");
     if(!/^\d{6}$/.test(code)||expected.length!==actual.length||!timingSafeEqual(actual,expected))return null;
     let user=(await client.query("select u.* from auth_identities i join users u on u.id=i.user_id where i.channel=$1 and i.target=$2",[row.channel,row.target])).rows[0];
-    if(!user&&row.channel==="email")user=(await client.query("select * from users where lower(email)=$1",[row.target])).rows[0];
+    // Do not automatically attach OTP access to a pre-existing, unverified
+    // password account. Account linking requires a separate verified flow.
+    if(!user&&row.channel==="email"){
+      const existing=(await client.query("select id from users where lower(email)=$1",[row.target])).rows[0];
+      if(existing){
+        await client.query("update otp_challenges set used_at=now() where id=$1",[id]);
+        return {requiresPassword:true};
+      }
+    }
     if(!user){
       const email=row.channel==="email"?row.target:"sms-"+createHmac("sha256","aptus-phone-identity").update(row.target).digest("hex")+"@identity.aptus.invalid";
       user=(await client.query("insert into users(email,password_hash,name,phone,role) values($1,$2,$3,$4,'member') returning *",[email,"passwordless$"+randomBytes(32).toString("hex"),String(name||"کاربر آپتوس").trim().slice(0,120)||"کاربر آپتوس",row.channel==="sms"?row.target:null])).rows[0];

@@ -1,71 +1,83 @@
-# APTUS Website
+# APTUS website — deployment candidate
 
-APTUS is a multilingual React/Vite website with a self-hosted content platform for products, news, projects/work, standard pages, analytics, media, users, roles, and admin profiles.
+This repository contains the catalog website, multilingual data, news and events, CMS, roles, authentication, and PostgreSQL API. The frontend is **still React/Vite**. The requested framework-free migration is not complete; do not describe this branch as a verified vanilla-JavaScript release.
 
-## Stack
+## Layout
 
-- React + Vite frontend
-- Node.js 22 + Express API
-- PostgreSQL 18 database
-- Local server storage for uploaded images/videos
-- Docker Compose for production deployment
-- Optional localhost-only Adminer database UI
-
-The browser never connects directly to PostgreSQL. Public and admin screens call the same-origin `/api` backend, and the backend is the only process with database credentials.
-
-## Content platform
-
-Products, news, and projects share one structured CMS model. Each item has a low-detail card (title, abstract, cover image) and a full detail page driven by one of five templates: Showcase, Editorial, Technical, Case Study, or Gallery.
-
-English, Persian, and Turkish content are stored as separate records. A missing translation does not silently fall back to English.
-
-Admin routes include:
-
-- `/admin/content` — products, news, and projects/work
-- `/admin/pages` — standard About/Library pages by language
-- `/admin/profile` — admin profile
-- `/admin/analytics` — site analytics
-
-## Authentication
-
-Authentication is self-hosted. Passwords are hashed with Node's `scrypt` implementation and opaque session tokens are stored in PostgreSQL. Public signups always create a `member` account. A server operator can [provision the first manager](docs/self-hosted-postgres.md#first-administrator).
-
-Automatic password-reset email is not enabled until an SMTP/email provider is configured.
-
-## Production deployment
-
-Copy the server environment example and choose a strong PostgreSQL password:
-
-```bash
-cp .env.server.example .env.server
+```text
+public/                  Catalog assets, images, early theme bootstrap
+src/
+  components/            Shared UI and accessible theme control
+  config/                Locale, API client and translations
+  controllers/           Application and session state
+  data/                  Catalog data and fallback content
+  layouts/               Header/footer and route shell
+  repositories/          CMS and API access
+  styles/                Catalog, site and night-mode CSS
+  views/                 Public and role-protected routes
+server/
+  src/                   Express routes, auth, database, security
+local-db/migrations/     PostgreSQL schema
+deploy/                  Reverse-proxy example
+scripts/                 Browser/API QA, backups and restore
+docs/                    Historical design and deployment documentation
+dev.sh                   Local development and deployment entrypoint
+aptus.sh                 Docker production launcher
 ```
 
-Then start the full stack:
+## Night mode
+
+The header toggle is available at every normal route. The initial setting follows the system preference, with a pre-render theme bootstrap and persistent explicit preference in browser storage. Styles use shared color roles; technical drawings and original artwork retain light canvases for legibility. The toggle has Persian, English and Turkish labels. Existing Persian-only navigation configuration is unchanged; English/Turkish pages are not yet fully verified.
+
+## Local development
+
+Requirements: Node.js 22+, npm, Docker, Docker Compose v2 and curl.
 
 ```bash
-docker compose --env-file .env.server up -d --build
+bash dev.sh start
+bash dev.sh status
+bash dev.sh stop
 ```
 
-By default the website/API listens on port `3000`. PostgreSQL is private to the Docker network and is not published to the internet.
+Vite is local-only; the API proxies through the frontend. All public signups are members. See [first administrator](docs/self-hosted-postgres.md#first-administrator) for explicit provisioning.
 
-For the full deployment, backup, Adminer, local-development, and reverse-proxy instructions, see [`docs/self-hosted-postgres.md`](docs/self-hosted-postgres.md).
+## Server installation (candidate; verify before public deployment)
 
-## Local frontend development
+1. Install Docker Engine, Compose v2, curl and an HTTPS reverse proxy.
+2. Run `bash aptus.sh start` once to generate the private configuration, or copy `.env.server.example` to `.env.server` and set a strong random database password and optional stable OTP secret. Set `PUBLIC_ORIGIN` to the exact HTTPS origin; configure the domain and certificate. Keep the environment file private.
+3. Deploy or rebuild: `bash dev.sh deploy` (equivalent to `bash aptus.sh start`).
+4. Confirm `curl --fail http://127.0.0.1:3000/api/health` and the public HTTPS health endpoint. Use [the Nginx location example](deploy/nginx-location.conf); set the upload limit consistently with `MAX_UPLOAD_MB`.
+5. Back up database and uploads, provision the manager from a trusted shell, and test authentication and all roles before opening traffic.
 
-Install the frontend dependencies:
+The application and PostgreSQL are separate Docker services. Only the application port is published on loopback; the reverse proxy is the public entrypoint. The database and optional Adminer stay private. Node runs the compiled frontend, API and migrations; no secrets belong in `VITE_*` environment values. OTP is optional; password-reset delivery is not implemented.
 
-```bash
-npm ci
-```
+## Security changes
 
-Start PostgreSQL and the API as described in `docs/self-hosted-postgres.md`, then run:
-
-```bash
-npm run dev
-```
-
-Vite proxies `/api` and `/uploads` to the local API on port 3000.
+- Browser sessions use HttpOnly, SameSite=Strict cookies (Secure in production), rather than localStorage bearer tokens. Existing browser sessions require a new login. CLI/API bearer authentication remains supported.
+- Cookie-authenticated writes require a same-origin custom request header; cross-site requests are rejected and a configured PUBLIC_ORIGIN restricts origins. No permissive CORS.
+- Auth rate-limit storage is bounded; OTP configuration must use a stable secret if delivery is enabled. OTP does not silently link a pre-existing password account; account linking needs a verified flow.
+- Uploads use a file-signature allowlist, random server-generated names and a restrictive response CSP. SVG/HTML uploads and direct serving of active legacy formats are blocked.
+- Production CSP limits scripts and connections to the same origin; the current UI needs inline style allowances for geometry/animation. Nginx must overwrite forwarded headers, not pass client-supplied values.
+- Public uploads remain public by design. Do not store confidential project/article assets there until per-object access control or private storage is implemented.
 
 ## Verification
 
-GitHub Actions verifies the frontend typecheck/build, API syntax, starts a PostgreSQL 18 service, applies the real SQL migration, starts the API, and checks `/api/health` against the database.
+```bash
+npm ci
+npm install --prefix server
+npm run typecheck
+npm run build
+npm run check --prefix server
+node --test server/src/security.test.js
+bash -n dev.sh aptus.sh
+```
+
+GitHub Actions runs database migrations, CMS/OTP tests, browser tests, light catalog comparison, dark-mode QA screenshots, and security integration checks. It also packages a candidate ZIP from tracked files with Git LFS hydrated. A ZIP being available does not imply CI passed. Check the workflow result and screenshots before deployment.
+
+## Before going live
+
+- Confirm every route and modal on desktop/mobile and in each enabled language.
+- Check dark and light mode in Chromium and Safari/WebKit, keyboard focus, contrast and layout.
+- Verify domain, TLS, environment, database credentials, backups and restore, OTP adapter, and manager roles.
+- Complete dependency audit, email verification/recovery flow, protected media authorization, and framework-free migration.
+- Never commit secrets, local databases, backup files, generated dependencies or server uploads.

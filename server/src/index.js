@@ -8,25 +8,28 @@ import { authRouter, optionalUser, requireEditor } from "./auth.js";
 import { contentRouter } from "./content.js";
 import { adminRouter } from "./admin.js";
 import { pool, query } from "./db.js";
+import { detectMedia, safeUploadPath, secureHeaders, verifyRequestOrigin, production } from "./security.js";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const uploadsDir = path.resolve(process.env.UPLOAD_DIR || path.join(projectRoot, "data/uploads"));
 const staticDir = path.resolve(process.env.STATIC_DIR || path.join(projectRoot, "dist"));
-const maxUploadMb = Math.max(1, Number(process.env.MAX_UPLOAD_MB || 100));
+const maxUploadMb = Number(process.env.MAX_UPLOAD_MB || 100);
+if (!Number.isInteger(maxUploadMb) || maxUploadMb < 1 || maxUploadMb > 200) throw new Error("MAX_UPLOAD_MB must be an integer from 1 to 200.");
 
-app.set("trust proxy", 1);
+// Enable exactly one trusted hop only behind the controlled TLS proxy.
+app.set("trust proxy", process.env.TRUST_PROXY === "1" ? 1 : false);
 app.disable("x-powered-by");
-app.use((req, res, next) => {
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("X-Frame-Options", "SAMEORIGIN");
-  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  next();
-});
+app.use(secureHeaders);
+app.use("/api", verifyRequestOrigin);
 
-app.use("/uploads", express.static(uploadsDir, { maxAge: "7d", immutable: false }));
+app.use("/uploads", (req, res, next) => {
+  if (!safeUploadPath(req.path)) return res.status(404).send("Not found");
+  // Even legacy uploads must never execute active content on the application origin.
+  res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
+  next();
+}, express.static(uploadsDir, { maxAge: "7d", immutable: false, dotfiles: "deny", index: false }));
 app.use(express.json({ limit: "5mb" }));
 
 app.get("/api/health", async (_req, res) => {
@@ -52,16 +55,13 @@ app.post(
     if (!Buffer.isBuffer(req.body) || !req.body.length) {
       return res.status(400).json({ message: "Upload body is empty." });
     }
-    const reportedType = String(req.get("x-file-type") || req.get("content-type") || "application/octet-stream").toLowerCase();
-    if (!(reportedType.startsWith("image/") || reportedType.startsWith("video/"))) {
-      return res.status(415).json({ message: "Only image and video uploads are supported." });
+    const media = detectMedia(req.body);
+    const reportedType = String(req.get("x-file-type") || req.get("content-type") || "").toLowerCase();
+    if (!media || (reportedType !== media.type && reportedType !== "application/octet-stream")) {
+      return res.status(415).json({ message: "Only verified JPEG, PNG, GIF, WebP, AVIF, MP4 and WebM files are supported." });
     }
-
-    const original = String(req.get("x-file-name") || "upload.bin").toLowerCase();
-    const safeName = original.replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "upload.bin";
-    const day = new Date().toISOString().slice(0, 10);
-    const relativeDir = day;
-    const fileName = `${randomUUID()}-${safeName}`;
+    const relativeDir = new Date().toISOString().slice(0, 10);
+    const fileName = randomUUID() + "." + media.ext;
     const targetDir = path.join(uploadsDir, relativeDir);
     await mkdir(targetDir, { recursive: true });
     await writeFile(path.join(targetDir, fileName), req.body, { flag: "wx" });
@@ -70,9 +70,10 @@ app.post(
 );
 
 if (existsSync(path.join(staticDir, "index.html"))) {
-  app.use(express.static(staticDir, { index: false }));
+  app.use(express.static(staticDir, { index: false, dotfiles: "deny" }));
   app.use((req, res, next) => {
-    if (req.method !== "GET" || req.path.startsWith("/api/") || req.path.startsWith("/uploads/")) return next();
+    if (req.method !== "GET" || /^\/(?:api|uploads)(?:\/|$)/.test(req.path) || path.extname(req.path)) return next();
+    res.set("Cache-Control", "no-cache");
     res.sendFile(path.join(staticDir, "index.html"));
   });
 }
@@ -83,14 +84,15 @@ app.use((req, res) => {
 });
 
 app.use((error, _req, res, _next) => {
-  console.error(error);
+  console.error("API error", { code: error?.code, status: error?.statusCode || error?.status || 500 });
   if (error?.type === "entity.too.large") {
     return res.status(413).json({ message: `Upload exceeds the ${maxUploadMb} MB limit.` });
   }
-  res.status(error?.statusCode || 500).json({ message: error?.statusCode ? error.message : "Server error." });
+  const status = error?.statusCode || error?.status || 500;
+  res.status(status).json({ message: status >= 500 ? "Server error." : (error?.statusCode ? error.message : "Invalid request.") });
 });
 
-const server = app.listen(port, "0.0.0.0", () => {
+const server = app.listen(port, process.env.HOST || (production ? "0.0.0.0" : "127.0.0.1"), () => {
   console.log(`APTUS server listening on port ${port}`);
 });
 

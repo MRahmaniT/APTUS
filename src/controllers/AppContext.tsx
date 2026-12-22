@@ -30,7 +30,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return LANGUAGE_SWITCH_ENABLED && ["fa", "en", "tr"].includes(saved) ? saved : ACTIVE_LOCALE;
   });
   const [user, setUser] = useState<AppUser | null>(null);
-  const [authReady, setAuthReady] = useState(() => !ServerAuth.getAccessToken());
+  const [authReady, setAuthReady] = useState(false);
   const version = useRef(0);
   const role = user ? user.role || "member" : "guest";
   const isEditor = role === "admin" || role === "manager";
@@ -46,7 +46,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let active = true;
     const restore = async () => {
       const attempt = ++version.current;
-      setAuthReady(!ServerAuth.getAccessToken());
+      setAuthReady(false);
       const result = await ServerAuth.restoreSession();
       if (!active || version.current !== attempt) return;
       setUser(result?.user ? appUser(result.user) : null);
@@ -79,10 +79,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
   const logout = async () => {
     version.current++;
-    const request = ServerAuth.signOut();
-    setUser(null);
-    setAuthReady(true);
-    try { await request; } catch { /* The browser session was already cleared. */ }
+    try {
+      await ServerAuth.signOut();
+      setUser(null);
+    } catch {
+      window.alert(locale === "fa" ? "خروج انجام نشد. دوباره تلاش کنید." : locale === "tr" ? "Çıkış yapılamadı. Tekrar deneyin." : "Logout failed. Please try again.");
+    } finally { setAuthReady(true); }
   };
   const setLocale = (lang: Locale) => { if (LANGUAGE_SWITCH_ENABLED) updateLocale(lang); };
   const t = (category: keyof typeof translations.en, key: string): string => {

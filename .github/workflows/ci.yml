@@ -62,7 +62,10 @@ jobs:
         run: npm run build
 
       - name: Check API syntax
-        run: npm run check --prefix server
+        run: |
+          npm run check --prefix server
+          node --check server/src/security.js
+          node --test server/src/security.test.js
 
       - name: Apply PostgreSQL migrations
         run: npm run migrate --prefix server
@@ -128,6 +131,7 @@ jobs:
         run: node scripts/november-browser.mjs
 
       - name: Verify night mode and capture screenshots
+        if: ${{ !cancelled() && steps.install-browser.outcome == 'success' }}
         run: node scripts/night-mode-qa.mjs
 
       - name: Install WebKit browser for Safari-engine QA
@@ -146,6 +150,27 @@ jobs:
       - name: Verify login and role access in development and production builds
         if: ${{ !cancelled() && steps.start-development.outcome == 'success' }}
         run: node scripts/access-browser.mjs
+
+      - name: Run security integration checks
+        if: ${{ !cancelled() && steps.start-development.outcome == 'success' }}
+        run: node scripts/security-smoke.mjs
+
+      - name: Create deployment candidate ZIP (tracked files and hydrated media)
+        if: ${{ !cancelled() && steps.install-browser.outcome == 'success' }}
+        run: |
+          mkdir -p release/aptus
+          git ls-files -z | tar --null -T - -cf - | tar -xf - -C release/aptus
+          cd release
+          zip -qr aptus-deployment-candidate.zip aptus
+          unzip -tq aptus-deployment-candidate.zip
+
+      - name: Upload deployment candidate ZIP
+        if: ${{ !cancelled() && steps.install-browser.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: aptus-deployment-candidate
+          path: release/aptus-deployment-candidate.zip
+          if-no-files-found: error
 
       - name: Upload visual QA screenshots
         if: always()

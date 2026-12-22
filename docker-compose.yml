@@ -28,6 +28,8 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
       PGHOST: db
       PGPORT: 5432
       PGDATABASE: aptus
@@ -44,7 +46,7 @@ services:
       UPLOAD_DIR: /app/data/uploads
       STATIC_DIR: /app/dist
     ports:
-      - "${APTUS_PORT:-3000}:3000"
+      - "127.0.0.1:${APTUS_PORT:-3000}:3000"
     volumes:
       - aptus_uploads:/app/data/uploads
 

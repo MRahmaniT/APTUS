@@ -1,4 +1,5 @@
 import { X, Menu } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 import { useEffect, useId, useRef, useState } from "react";
 import { NavLink } from "react-router";
 import { useLoginNavigation } from "../config/authNavigation";
@@ -68,6 +69,7 @@ export default function Header() {
         </div>)}
       </nav>
       <div className="header-actions">
+        <ThemeToggle/>
         <div className="desktop-account">{account}</div>
         <button className="aptus-menu-toggle" aria-expanded={mobile} aria-controls="aptus-mobile-navigation" aria-label={mobile ? "بستن فهرست" : "باز کردن فهرست"} onClick={() => setMobile(v => !v)}>{mobile ? <X className="aptus-close-icon" aria-hidden="true" focusable="false"/> : <Menu className="aptus-close-icon" aria-hidden="true" focusable="false"/>}</button>
       </div>

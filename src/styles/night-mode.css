@@ -1,0 +1,94 @@
+/* Shared color roles. The existing daylight values remain in each declaration's fallback. */
+:root {
+  color-scheme: light;
+  --theme-page: #fff;
+  --theme-toggle-bg: #f3f4f6;
+  --theme-toggle-text: #333;
+  --theme-toggle-border: #d6d9df;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-page: #11161d;
+  --theme-surface: #1c232d;
+  --theme-surface-alt: #27313d;
+  --theme-line: #455160;
+  --theme-text: #eef2f6;
+  --theme-muted: #bdc8d4;
+  --theme-accent-text: #ffb36b;
+  --theme-warm: #35281e;
+  --theme-error: #ffb4a9;
+  --theme-error-bg: #432725;
+  --theme-success: #a7e6bd;
+  --theme-success-bg: #20372d;
+  --theme-toggle-bg: #27313d;
+  --theme-toggle-text: #eef2f6;
+  --theme-toggle-border: #455160;
+}
+body { background: var(--theme-page); }
+.aptus-theme-toggle {
+  display: inline-grid; place-items: center; flex: 0 0 auto;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--theme-toggle-border);
+  background: var(--theme-toggle-bg); color: var(--theme-toggle-text);
+  cursor: pointer; touch-action: manipulation;
+}
+.aptus-theme-toggle svg { width: 21px; height: 21px; }
+.aptus-theme-toggle:hover { border-color: #f58220; }
+.aptus-theme-toggle:focus-visible { outline: 3px solid #f58220; outline-offset: 3px; }
+
+/* These are actual image/drawing canvases, not UI cards. Preserve their neutral
+   backdrop and the contrast of printed dimension labels and brand artwork. */
+:root[data-theme="dark"] .aptus-header img { background: #fff; padding: 4px; border-radius: 5px; }
+:root[data-theme="dark"] .aptus-site,
+:root[data-theme="dark"] .catalog-home { background: var(--theme-page); color: var(--theme-text); }
+:root[data-theme="dark"] .catalog-home :is(.part-image,.dock-image,.ribbon-icon,.system-cad,.diagram-canvas,.preview-image,.part-detail-image),
+:root[data-theme="dark"] .aptus-detail img[src*="/catalog-assets/parts/"],
+:root[data-theme="dark"] .aptus-detail img[src*="/catalog-assets/part-gallery/"],
+:root[data-theme="dark"] .aptus-detail img[src*="system-3d-view"],
+:root[data-theme="dark"] .aptus-detail img[src*="semi-assembly"],
+:root[data-theme="dark"] .aptus-detail img[src*="/render.png"],
+:root[data-theme="dark"] .aptus-site .matrix-drawing,
+:root[data-theme="dark"] .aptus-site .matrix-drawing .frame-diagram { background: #fff; color: #333; }
+:root[data-theme="dark"] .aptus-site .matrix-drawing :is(.drawing-header,.drawing-foot),
+:root[data-theme="dark"] .catalog-home .part-detail-image :is(span,small) { color: #58595b; }
+:root[data-theme="dark"] .catalog-home .leader-lines line { stroke: #bdc8d4; }
+:root[data-theme="dark"] .catalog-home .leader-lines line.is-active { stroke: #f58220; }
+:root[data-theme="dark"] .catalog-home .pin { border-color: #fff; }
+:root[data-theme="dark"] .catalog-home .pin-dot { background: #fff; border-color: #58595b; }
+:root[data-theme="dark"] .catalog-home .pin-dot.is-active { background: #f58220; border-color: #f58220; }
+:root[data-theme="dark"] .catalog-home .solid-button,
+:root[data-theme="dark"] .aptus-site .solid-button,
+:root[data-theme="dark"] .catalog-home .pin.is-active,
+:root[data-theme="dark"] .catalog-home .hotspot.is-active { color: #242424; }
+:root[data-theme="dark"] .aptus-site .aptus-header,
+:root[data-theme="dark"] .aptus-site .aptus-mobile-menu,
+:root[data-theme="dark"] .aptus-site .header-dropdown {
+  background: #1c232df5; border-color: var(--theme-line);
+  box-shadow: 0 12px 35px #0006;
+}
+:root[data-theme="dark"] .aptus-site :is(input,textarea,select) {
+  background-color: var(--theme-surface); color: var(--theme-text); border-color: var(--theme-line);
+}
+:root[data-theme="dark"] .aptus-site :is(input,textarea)::placeholder { color: var(--theme-muted); opacity: 1; }
+:root[data-theme="dark"] .aptus-site :is([class~="bg-white"],[class~="bg-white/90"],[class~="bg-white/80"]) { background-color: var(--theme-surface); }
+:root[data-theme="dark"] .aptus-site :is([class~="bg-gray-50"],[class~="bg-gray-200"],[class~="bg-[#f0f0eb]"],[class~="bg-[#f1f1ed]"],[class~="bg-[#f2f2ee]"],[class~="bg-[#fafaf8]"],[class~="bg-[#e0e0db]"],[class~="bg-[#e8e8e3]"]) { background-color: var(--theme-surface-alt); }
+:root[data-theme="dark"] .aptus-site :is([class~="hover:bg-white"],[class~="hover:bg-gray-50"],[class~="hover:bg-[#fafaf8]"]):hover { background-color: var(--theme-surface-alt); }
+:root[data-theme="dark"] .aptus-site :is([class~="text-black"],[class~="text-[#111]"],[class~="text-[#222]"],[class~="text-[#333]"],[class~="text-[#3f3f3b]"],[class~="text-[#444]"],[class~="text-gray-900"],[class~="hover:text-black"]:hover) { color: var(--theme-text); }
+:root[data-theme="dark"] .aptus-site :is([class~="text-[#555]"],[class~="text-[#666]"],[class~="text-[#777]"],[class~="text-[#888]"],[class~="text-[#999]"],[class~="text-[#aaa]"],[class~="text-gray-400"],[class~="text-gray-500"],[class~="text-gray-600"],[class~="text-gray-700"]) { color: var(--theme-muted); }
+:root[data-theme="dark"] .aptus-site :is([class~="border"],[class~="border-b"],[class~="border-t"],[class~="border-y"],[class~="border-[#111]"],[class~="border-[#bbb]"],[class~="border-[#ccc]"],[class~="border-[#ddd]"],[class~="border-[#eee]"],[class~="border-[#e1e1dc]"],[class~="border-[#e2e2dd]"],[class~="border-[#e3e3de]"],[class~="border-[#e5e5e0]"],[class~="border-gray-200"],[class~="border-gray-300"]) { border-color: var(--theme-line); }
+:root[data-theme="dark"] .aptus-site [class~="divide-[#e2e2dd]"] > * + * { border-color: var(--theme-line); }
+:root[data-theme="dark"] .aptus-site :is([class~="bg-amber-50"],[class~="bg-amber-400"]) { background-color: var(--theme-warm); }
+:root[data-theme="dark"] .aptus-site :is([class~="text-amber-500"],[class~="text-amber-700"],[class~="text-purple-600"]) { color: var(--theme-accent-text); }
+:root[data-theme="dark"] .aptus-site [class~="bg-green-50"] { background-color: var(--theme-success-bg); }
+:root[data-theme="dark"] .aptus-site [class~="text-green-600"] { color: var(--theme-success); }
+:root[data-theme="dark"] .aptus-site [class~="bg-red-50"] { background-color: var(--theme-error-bg); }
+:root[data-theme="dark"] .aptus-site :is([class~="text-red-600"],[class~="text-red-700"]) { color: var(--theme-error); }
+:root[data-theme="dark"] .aptus-site :is([class~="border-red-200"],[class~="border-amber-200"]) { border-color: var(--theme-line); }
+:root[data-theme="dark"] .aptus-site :is([class~="focus:ring-black"],[class~="focus:ring-[#111]"]):focus { --tw-ring-color: var(--theme-accent-text); }
+:root[data-theme="dark"] .aptus-site [class~="focus:border-[#111]"]:focus { border-color: var(--theme-accent-text); }
+:root[data-theme="dark"] { scrollbar-color: #627181 #11161d; }
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #627181; }
+@media (max-width: 580px) {
+  .aptus-site .header-actions { gap: 5px; }
+  .aptus-theme-toggle { width: 40px; height: 40px; }
+}

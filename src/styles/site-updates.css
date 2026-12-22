@@ -2,13 +2,13 @@
 .aptus-footer-hero{overflow:hidden}.aptus-footer-hero>img{width:100%;height:100%;object-fit:cover}
 .aptus-site .nav-link{border-radius:999px;padding:9px 12px;font-weight:700}.aptus-site .nav-link.active{background:#333;color:#fff;box-shadow:inset 0 -3px #f58220}
 .desktop-account,.header-actions{display:flex;align-items:center;gap:10px}.account-login{background:#333;color:#fff;border-radius:999px;padding:9px 15px;cursor:pointer}.account-name{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem}
-.aptus-mobile-menu>a{display:block;font-weight:700}.mobile-nav-group{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid #e6e6e6}.mobile-nav-group strong{font-size:.88rem}.mobile-nav-group a{padding-inline:16px}.mobile-account{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid #e6e6e6}.mobile-account button{min-height:40px;cursor:pointer}
-.aptus-dialog{width:calc(100vw - 32px);max-width:940px;max-height:calc(100dvh - 32px);padding:0;margin:auto;border:1px solid #fff;border-radius:30px;background:#fff;color:#333;box-shadow:0 30px 100px #0006;overflow:auto;font-family:inherit}
-.aptus-dialog::backdrop{background:#1b2025bb;backdrop-filter:blur(5px)}.dialog-surface{padding:30px}.dialog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid #e6e6e6}
-.aptus-site .dialog-heading h2{font-size:1.5rem;line-height:1.7;margin:0}.dialog-heading > .dialog-close{flex:none;width:40px;height:40px;border-radius:50%;background:#f0f0f0;font-size:1.7rem;cursor:pointer}.aptus-dialog p{line-height:2.1;margin-bottom:16px}
-.aptus-auth-modal{max-width:480px}.auth-form{display:grid;gap:18px}.auth-form label{display:grid;gap:8px;font-size:.9rem}.auth-form input{min-height:48px;padding:10px 14px;width:100%;border:1px solid #ccc;border-radius:14px}.auth-form button{cursor:pointer}.auth-alternatives{display:grid;gap:12px;padding-top:12px;border-top:1px solid #eee;font-size:.85rem}.form-error{color:#9c3025;background:#fff2ee;padding:12px;border-radius:12px}.text-button{font-size:.82rem;text-decoration:underline}.auth-form button:disabled{opacity:.55;cursor:wait}
-.aptus-footer-body .footer-content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1.1fr);gap:48px;margin-bottom:32px}.footer-contact address{font-style:normal}.footer-map{display:block;margin-top:18px}.footer-map img{width:100%;height:170px;object-fit:cover;border:1px solid #ddd;border-radius:16px}.footer-map span{display:block;margin-top:8px}.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.footer-about p{font-size:.87rem}.footer-copyright{text-align:center;border-top:1px solid #ddd;padding:20px;font-size:.76rem}
-.application-detail>img{width:100%;max-height:570px;object-fit:cover;border-radius:30px;margin-bottom:32px}.type-family-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.type-family,.article-summary,.article-lock{background:#fff;border:1px solid #e2e2df;border-radius:28px;padding:32px;box-shadow:0 15px 35px #3331}.aptus-site .type-family h2,.aptus-site .article-summary h2{font-size:1.5rem;margin:18px 0;font-weight:700}.type-family>strong{display:block;margin-top:24px;color:#ae560d}.article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.article-summary p{margin-bottom:25px}.stats-controls{display:flex;flex-wrap:wrap;gap:25px;margin-bottom:30px}.stats-controls label{display:grid;gap:8px}.stats-controls input,.stats-controls select{padding:10px 14px;min-width:150px}.stats-total{font:700 3rem Arial;color:#c56817;margin:32px 0}.stats-total span{font-family:inherit;font-size:1rem;color:#555}.stats-table{width:100%;border-collapse:collapse;background:#fff}.stats-table th,.stats-table td{text-align:start;border-bottom:1px solid #ddd;padding:16px;overflow-wrap:anywhere}
+.aptus-mobile-menu>a{display:block;font-weight:700}.mobile-nav-group{display:grid;gap:4px;padding:14px 0;border-bottom: 1px solid var(--theme-line, #e6e6e6)}.mobile-nav-group strong{font-size:.88rem}.mobile-nav-group a{padding-inline:16px}.mobile-account{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:8px;border-bottom: 1px solid var(--theme-line, #e6e6e6)}.mobile-account button{min-height:40px;cursor:pointer}
+.aptus-dialog{width:calc(100vw - 32px);max-width:940px;max-height:calc(100dvh - 32px);padding:0;margin:auto;border: 1px solid var(--theme-line, #fff);border-radius:30px;background: var(--theme-surface, #fff);color: var(--theme-text, #333);box-shadow:0 30px 100px #0006;overflow:auto;font-family:inherit}
+.aptus-dialog::backdrop{background:#1b2025bb;backdrop-filter:blur(5px)}.dialog-surface{padding:30px}.dialog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:18px;margin-bottom:22px;border-bottom: 1px solid var(--theme-line, #e6e6e6)}
+.aptus-site .dialog-heading h2{font-size:1.5rem;line-height:1.7;margin:0}.dialog-heading > .dialog-close{flex:none;width:40px;height:40px;border-radius:50%;background: var(--theme-surface-alt, #f0f0f0);font-size:1.7rem;cursor:pointer}.aptus-dialog p{line-height:2.1;margin-bottom:16px}
+.aptus-auth-modal{max-width:480px}.auth-form{display:grid;gap:18px}.auth-form label{display:grid;gap:8px;font-size:.9rem}.auth-form input{min-height:48px;padding:10px 14px;width:100%;border: 1px solid var(--theme-line, #ccc);border-radius:14px}.auth-form button{cursor:pointer}.auth-alternatives{display:grid;gap:12px;padding-top:12px;border-top: 1px solid var(--theme-line, #eee);font-size:.85rem}.form-error{color: var(--theme-error, #9c3025);background: var(--theme-error-bg, #fff2ee);padding:12px;border-radius:12px}.text-button{font-size:.82rem;text-decoration:underline}.auth-form button:disabled{opacity:.55;cursor:wait}
+.aptus-footer-body .footer-content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1.1fr);gap:48px;margin-bottom:32px}.footer-contact address{font-style:normal}.footer-map{display:block;margin-top:18px}.footer-map img{width:100%;height:170px;object-fit:cover;border: 1px solid var(--theme-line, #ddd);border-radius:16px}.footer-map span{display:block;margin-top:8px}.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.footer-about p{font-size:.87rem}.footer-copyright{text-align:center;border-top: 1px solid var(--theme-line, #ddd);padding:20px;font-size:.76rem}
+.application-detail>img{width:100%;max-height:570px;object-fit:cover;border-radius:30px;margin-bottom:32px}.type-family-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.type-family,.article-summary,.article-lock{background: var(--theme-surface, #fff);border: 1px solid var(--theme-line, #e2e2df);border-radius:28px;padding:32px;box-shadow:0 15px 35px #3331}.aptus-site .type-family h2,.aptus-site .article-summary h2{font-size:1.5rem;margin:18px 0;font-weight:700}.type-family>strong{display:block;margin-top:24px;color: var(--theme-accent-text, #ae560d)}.article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.article-summary p{margin-bottom:25px}.stats-controls{display:flex;flex-wrap:wrap;gap:25px;margin-bottom:30px}.stats-controls label{display:grid;gap:8px}.stats-controls input,.stats-controls select{padding:10px 14px;min-width:150px}.stats-total{font:700 3rem Arial;color: var(--theme-accent-text, #c56817);margin:32px 0}.stats-total span{font-family:inherit;font-size:1rem;color: var(--theme-muted, #555)}.stats-table{width:100%;border-collapse:collapse;background: var(--theme-surface, #fff)}.stats-table th,.stats-table td{text-align:start;border-bottom: 1px solid var(--theme-line, #ddd);padding:16px;overflow-wrap:anywhere}
 @media(max-width:800px){.aptus-footer-body .footer-content-grid{grid-template-columns:1fr;gap:30px}.type-family-grid,.article-grid{grid-template-columns:1fr}.dialog-surface{padding:22px}}
 @media(max-width:580px){.desktop-account{display:none}.aptus-site .aptus-header>div:last-child>div{display:none}.aptus-site .dialog-heading h2{font-size:1.2rem}}
 
@@ -45,24 +45,24 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .catalog-home .system-catalog-link {
   display: inline-flex; gap: 8px; align-items: center; border-bottom: 1px solid #f58220;
-  color: #9b460b; font-size: .88rem; font-weight: 700; padding-block: 6px;
+  color: var(--theme-accent-text, #9b460b); font-size: .88rem; font-weight: 700; padding-block: 6px;
 }
-.catalog-home .system-catalog-link:hover { color: #432815; }
+.catalog-home .system-catalog-link:hover { color: var(--theme-accent-text, #432815); }
 
 .home-updates { display: grid; gap: clamp(30px, 5vw, 82px); padding-block: 24px 80px; }
 .update-heading { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 12px; margin-bottom: 20px; }
 .aptus-site .update-heading h2 { grid-column: 2; font-size: clamp(1.2rem, 2.8vw, 1.9rem); font-weight: 700; margin: 0; }
-.update-heading a { justify-self: end; color: #8d480f; font-size: .8rem; }
+.update-heading a { justify-self: end; color: var(--theme-accent-text, #8d480f); font-size: .8rem; }
 .update-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.update-card { border-radius: 22px; background: #fff; box-shadow: 0 10px 32px #3331; overflow: hidden; border: 1px solid #e7e6e3; }
+.update-card { border-radius: 22px; background: var(--theme-surface, #fff); box-shadow: 0 10px 32px #3331; overflow: hidden; border: 1px solid var(--theme-line, #e7e6e3); }
 .update-card > :is(a, button) { display: block; width: 100%; height: 100%; text-align: start; cursor: pointer; }
 .update-card > :is(a, button):focus-visible { outline: 3px solid #bd6416; outline-offset: -3px; }
-.update-card img { display: block; width: 100%; aspect-ratio: 2.25; object-fit: cover; background: #f3f2f0; }
+.update-card img { display: block; width: 100%; aspect-ratio: 2.25; object-fit: cover; background: var(--theme-surface-alt, #f3f2f0); }
 .update-copy { padding: 16px 20px; }
-.update-copy .update-category { font-size: .72rem; color: #8d480f; margin: 0 0 5px; }
+.update-copy .update-category { font-size: .72rem; color: var(--theme-accent-text, #8d480f); margin: 0 0 5px; }
 .aptus-site .update-copy h3 { margin: 0 0 5px; font-size: clamp(.88rem, 1.25vw, 1rem); font-weight: 700; line-height: 1.75; }
-.update-excerpt { font-size: .8rem; line-height: 1.85; margin: 0; color: #555; }
-.update-more { display: block; margin-top: 10px; font-size: .78rem; color: #8d480f; }
+.update-excerpt { font-size: .8rem; line-height: 1.85; margin: 0; color: var(--theme-muted, #555); }
+.update-more { display: block; margin-top: 10px; font-size: .78rem; color: var(--theme-accent-text, #8d480f); }
 @media (hover: hover) {
   .update-excerpt { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   .update-card:hover .update-excerpt, .update-card:focus-within .update-excerpt { -webkit-line-clamp: unset; }
@@ -71,23 +71,23 @@ body:has(dialog[open]) { overflow: hidden; }
 .update-pagination button { width: 42px; height: 44px; display: grid; place-items: center; cursor: pointer; }
 .update-pagination span { width: 8px; height: 8px; border-radius: 10px; background: #bcbab6; }
 .update-pagination [aria-current=page] span { width: 21px; background: #b35d17; }
-.update-empty { text-align: center; color: #666; }
+.update-empty { text-align: center; color: var(--theme-muted, #666); }
 
 .types-overview { padding-block: 14px clamp(64px, 8vw, 110px); }
 .aptus-site .types-overview h1 { font-size: clamp(1.85rem, 3.2vw, 3rem); font-weight: 700; margin: 0 0 24px; }
 .type-family { display: flex; flex-direction: column; align-items: flex-start; }
-.type-family:hover, .type-family:focus-visible { border-color: #f58220; background: #fff9f2; }
-.type-family .roof-icon { width: 62px; height: 44px; color: #a25112; }
+.type-family:hover, .type-family:focus-visible { border-color: #f58220; background: var(--theme-surface, #fff9f2); }
+.type-family .roof-icon { width: 62px; height: 44px; color: var(--theme-accent-text, #a25112); }
 .type-detail-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .aptus-site .type-detail-heading h1 { margin-bottom: 0; }
-.type-table-note { color: #555; font-size: .9rem; margin-bottom: 16px; }
-.type-table-hint { display: none; color: #555; font-size: .8rem; margin-bottom: 10px; }
+.type-table-note { color: var(--theme-muted, #555); font-size: .9rem; margin-bottom: 16px; }
+.type-table-hint { display: none; color: var(--theme-muted, #555); font-size: .8rem; margin-bottom: 10px; }
 @media (max-width: 1019px) { .type-table-hint { display: block; } }
 .type-detail .type-cell { width: 100%; cursor: pointer; }
 .type-detail .type-cell:focus-visible { outline: 2px solid #a25112; outline-offset: -2px; }
 .type-matrix-dialog { max-width: 440px; }
 .type-matrix-dialog dl { display: grid; gap: 8px; }
-.type-matrix-dialog dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #e6e6e6; }
+.type-matrix-dialog dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--theme-line, #e6e6e6); }
 .type-matrix-dialog dd { font-weight: 700; }
 .type-matrix-dialog p { margin: 12px 0 0; }
 [id^="facade-"] { scroll-margin-top: 112px; }
@@ -108,26 +108,26 @@ body:has(dialog[open]) { overflow: hidden; }
 .aptus-site .type-matrix-dialog .dialog-heading h2 { font-size: clamp(1.25rem,2.4vw,2rem); font-weight: 700; line-height: 1.65; }
 .type-matrix-dialog bdi, .type-matrix-dialog .matrix-index { font-family: Arial, sans-serif; unicode-bidi: isolate; }
 .type-matrix-dialog .matrix-detail-copy p { margin: 8px 0 16px; }
-.type-reference-note { border-inline-start: 3px solid #f58220; padding-inline-start: 12px; color: #58595b; font-size: .85rem; }
-.type-matrix-dialog .matrix-drawing { border: 1px solid #e6e6e6; border-radius: 20px; box-shadow: none; background: #fff; overflow: hidden; }
+.type-reference-note { border-inline-start: 3px solid #f58220; padding-inline-start: 12px; color: var(--theme-muted, #58595b); font-size: .85rem; }
+.type-matrix-dialog .matrix-drawing { border: 1px solid var(--theme-line, #e6e6e6); border-radius: 20px; box-shadow: none; background: var(--theme-surface, #fff); overflow: hidden; }
 .type-matrix-dialog .frame-diagram { display: block; width: 100%; height: auto; max-height: 440px; margin: auto; }
 .type-matrix-dialog .drawing-header, .type-matrix-dialog .drawing-foot { padding: 14px 18px; font-size: .8rem; }
 .type-matrix-dialog .drawing-foot { line-height: 1.8; }
 .type-matrix-dialog .matrix-dimensions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 16px 0; }
 .type-matrix-dialog .matrix-dimensions > div { align-items: center; flex-wrap: wrap; }
 .aptus-site .matrix-detail-notes h3 { font-weight: 700; font-size: 1.12rem; margin-block: 18px 8px; }
-.type-matrix-dialog .matrix-detail-notes p { font-size: .9rem; color: #58595b; }
+.type-matrix-dialog .matrix-detail-notes p { font-size: .9rem; color: var(--theme-muted, #58595b); }
 .type-nav { display: flex; align-items: center; gap: 8px; }
-.type-arrow { width: 22px; height: 22px; flex: none; color: #f58220; }
+.type-arrow { width: 22px; height: 22px; flex: none; color: var(--theme-accent-text, #f58220); }
 .type-arrow.is-previous { transform: scaleX(-1); }
 html[dir=ltr] .type-arrow { transform: scaleX(-1); }
 html[dir=ltr] .type-arrow.is-previous { transform: none; }
 .type-family-link,.type-back-link { display: flex !important; align-items: center; gap: 8px; }
-.type-nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border: 1px solid #e6e6e6; border-radius: 14px; padding: 8px 12px; background: #fff; color: #333; font-size: .85rem; cursor: pointer; }
-.type-nav button:not(:disabled):hover { border-color: #f58220; background: #fff7ee; }
+.type-nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border: 1px solid var(--theme-line, #e6e6e6); border-radius: 14px; padding: 8px 12px; background: var(--theme-surface, #fff); color: var(--theme-text, #333); font-size: .85rem; cursor: pointer; }
+.type-nav button:not(:disabled):hover { border-color: #f58220; background: var(--theme-surface, #fff7ee); }
 .type-nav button:disabled { opacity: .4; cursor: default; }
 .type-nav--header button { width: 44px; border-radius: 50%; padding: 0; }
-.type-nav--footer { justify-content: space-between; border-top: 1px solid #e6e6e6; margin-top: 20px; padding-top: 16px; }
+.type-nav--footer { justify-content: space-between; border-top: 1px solid var(--theme-line, #e6e6e6); margin-top: 20px; padding-top: 16px; }
 .type-nav--footer button { flex: 1 1 0; min-width: 0; justify-content: space-between; }
 .type-nav--footer button span { display: flex; flex-direction: column; min-width: 0; text-align: start; }
 .type-nav--footer button:last-child span { text-align: end; }
@@ -167,10 +167,10 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
   position: relative;
   min-width: 0;
   padding: clamp(26px, 3.5vw, 48px) clamp(16px, 3vw, 40px) clamp(20px, 2.5vw, 34px);
-  border: 1px solid #e8dfd5;
+  border: 1px solid var(--theme-line, #e8dfd5);
   border-block-start: 4px solid #f58220;
   border-radius: 26px;
-  background: linear-gradient(155deg, #fff8f0 0%, #fff 62%);
+  background: linear-gradient(155deg, var(--theme-surface, #fff8f0) 0%, var(--theme-surface, #fff) 62%);
   box-shadow: 0 14px 40px #3333330d;
 }
 .update-section--featured .update-heading {
@@ -181,7 +181,7 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
   font-size: clamp(1.3rem, 2.3vw, 2rem);
   font-weight: 700;
   line-height: 1.55;
-  color: #333;
+  color: var(--theme-text, #333);
   position: relative;
 }
 .update-section--featured .update-heading h2::after {
@@ -195,10 +195,10 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
 }
 .update-section--featured .update-heading a {
   font-weight: 700;
-  color: #8d480f;
+  color: var(--theme-accent-text, #8d480f);
 }
 .update-section--featured .update-card {
-  border-color: #e8dfd5;
+  border-color: var(--theme-line, #e8dfd5);
 }
 @media (max-width: 649px) {
   .aptus-site .catalog-home .home-updates { padding-block: 36px 58px; }
@@ -248,8 +248,8 @@ html[lang=fa] .aptus-site :is(h1,h2,h3,h4) { letter-spacing: normal; overflow-wr
   margin: 0;
   border: 0;
   border-radius: 50%;
-  background: #f0f0f0;
-  color: #333;
+  background: var(--theme-surface-alt, #f0f0f0);
+  color: var(--theme-text, #333);
   line-height: 1;
   flex: none;
   cursor: pointer;

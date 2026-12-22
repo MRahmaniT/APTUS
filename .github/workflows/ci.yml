@@ -127,6 +127,9 @@ jobs:
       - name: Verify public site interactions in browser
         run: node scripts/november-browser.mjs
 
+      - name: Verify night mode and capture screenshots
+        run: node scripts/night-mode-qa.mjs
+
       - name: Install WebKit browser for Safari-engine QA
         run: npx playwright install --with-deps webkit
 
